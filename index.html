@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page scale properly on mobile devices -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our College - Home</title>
+
+  <!-- Internal CSS for styling the page -->
+  <style>
+    /* Basic reset and page layout */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffffff;
+      color: #1e293b;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navigation bar styles */
+    .navbar {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 5px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Hover effect for navigation links */
+    .nav-links a:hover {
+      background-color: #3b82f6;
+    }
+
+    /* Highlighted style for the active Home link */
+    .nav-links a.active {
+      background-color: #ffffff;
+      color: #1d4ed8;
+      font-weight: bold;
+    }
+
+    /* Hero (welcome) section styles */
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 60px 20px;
+      background-color: #eff6ff;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      color: #1e3a8a;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #334155;
+      margin-bottom: 28px;
+    }
+
+    /* Explore Courses button styles */
+    .btn {
+      display: inline-block;
+      background-color: #1d4ed8;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: bold;
+      padding: 12px 28px;
+      border-radius: 6px;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    /* Hover effect for the button */
+    .btn:hover {
+      background-color: #1e40af;
+      transform: translateY(-2px);
+    }
+
+    /* Footer styles */
+    footer {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      text-align: center;
+      padding: 16px 20px;
+      font-size: 0.9rem;
+    }
+
+    /* Mobile-friendly adjustments */
+    @media (max-width: 600px) {
+      .navbar {
+        flex-direction: column;
+        text-align: center;
+        padding: 16px;
+      }
+
+      .nav-links {
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar Section -->
+  <header>
+    <nav class="navbar">
+      <!-- College Website Name -->
+      <a href="index.html" class="logo">Our College</a>
+
+      <!-- Navigation Links -->
+      <ul class="nav-links">
+        <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Home Page Content -->
+  <main class="hero">
+    <h1>Welcome to Our College</h1>
+    <p>
+      We are dedicated to providing quality education, practical skills, and a
+      supportive campus environment that helps students grow and build a bright
+      future.
+    </p>
+    <!-- Button linking to the Courses page -->
+    <a href="courses.html" class="btn">Explore Courses</a>
+  </main>
+
+  <!-- Footer Section -->
+  <footer>
+    <p>&copy; 2026 Our College. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
