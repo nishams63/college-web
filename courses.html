@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page fit properly on mobile screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Courses - Our College</title>
+
+  <!-- Internal CSS for styling the Courses page -->
+  <style>
+    /* Basic reset and page layout */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      color: #222222;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navigation bar styles (matches homepage layout) */
+    .navbar {
+      background-color: #003366;
+      color: #ffffff;
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 5px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Hover effect for navigation links */
+    .nav-links a:hover {
+      background-color: #00509e;
+    }
+
+    /* Highlighted style for the active Courses link */
+    .nav-links a.active {
+      background-color: #ffffff;
+      color: #003366;
+      font-weight: bold;
+    }
+
+    /* Main content area */
+    .container {
+      flex: 1;
+      max-width: 1000px;
+      width: 100%;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    /* Page heading banner */
+    .page-header {
+      background-color: #003366;
+      color: #ffffff;
+      text-align: center;
+      padding: 28px 20px;
+      border-radius: 8px;
+      margin-bottom: 28px;
+    }
+
+    .page-header h1 {
+      font-size: 2rem;
+      margin-bottom: 6px;
+    }
+
+    /* Flexbox container for course cards */
+    .courses-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    /* Individual course card styles */
+    .course-card {
+      background-color: #ffffff;
+      border-top: 5px solid #003366;
+      border-radius: 10px;
+      padding: 24px;
+      flex: 1 1 260px;
+      max-width: 440px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    /* Basic hover effect for course cards */
+    .course-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 14px rgba(0, 51, 102, 0.18);
+    }
+
+    .course-card h2 {
+      color: #003366;
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+    }
+
+    .duration {
+      display: inline-block;
+      background-color: #eef3f8;
+      color: #003366;
+      font-size: 0.9rem;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    .course-card p {
+      color: #444444;
+      font-size: 1rem;
+    }
+
+    /* Footer styles */
+    footer {
+      background-color: #003366;
+      color: #ffffff;
+      text-align: center;
+      padding: 16px 20px;
+      font-size: 0.9rem;
+    }
+
+    /* Mobile-friendly adjustments */
+    @media (max-width: 600px) {
+      .navbar {
+        flex-direction: column;
+        text-align: center;
+        padding: 16px;
+      }
+
+      .nav-links {
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .page-header h1 {
+        font-size: 1.6rem;
+      }
+
+      .course-card {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar Section -->
+  <header>
+    <nav class="navbar">
+      <!-- College Website Name -->
+      <a href="index.html" class="logo">Our College</a>
+
+      <!-- Navigation Links -->
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="courses.html" class="active" aria-current="page">Courses</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content Section -->
+  <main class="container">
+
+    <!-- Page Heading Banner -->
+    <div class="page-header">
+      <h1>Our Courses</h1>
+      <p>Explore the undergraduate programs offered by our college.</p>
+    </div>
+
+    <!-- Course Cards Section (arranged with CSS Flexbox) -->
+    <section class="courses-grid">
+
+      <!-- Course 1: Computer Science -->
+      <article class="course-card">
+        <h2>Computer Science</h2>
+        <span class="duration">Duration: 4 Years</span>
+        <p>Learn programming and software development.</p>
+      </article>
+
+      <!-- Course 2: Information Technology -->
+      <article class="course-card">
+        <h2>Information Technology</h2>
+        <span class="duration">Duration: 4 Years</span>
+        <p>Learn networking and information systems.</p>
+      </article>
+
+      <!-- Course 3: Artificial Intelligence -->
+      <article class="course-card">
+        <h2>Artificial Intelligence</h2>
+        <span class="duration">Duration: 4 Years</span>
+        <p>Learn AI and machine learning.</p>
+      </article>
+
+      <!-- Course 4: Electronics Engineering -->
+      <article class="course-card">
+        <h2>Electronics Engineering</h2>
+        <span class="duration">Duration: 4 Years</span>
+        <p>Learn electronics and communication systems.</p>
+      </article>
+
+    </section>
+
+  </main>
+
+  <!-- Footer Section -->
+  <footer>
+    <p>&copy; 2026 College Website</p>
+  </footer>
+
+</body>
+</html>
