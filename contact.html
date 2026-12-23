@@ -273,14 +273,15 @@
     <p>&copy; 2026 College Website</p>
   </footer>
 
-  <!-- Basic JavaScript for demo form validation -->
+  <!-- JavaScript for form validation and sending data to the backend -->
   <script>
-    // Get the form and feedback message element
+    // Get the form, feedback message, and submit button elements
     const contactForm = document.getElementById("contactForm");
     const formMessage = document.getElementById("formMessage");
+    const submitBtn = contactForm.querySelector(".btn");
 
     // Listen for form submission
-    contactForm.addEventListener("submit", function (event) {
+    contactForm.addEventListener("submit", async function (event) {
       // Prevent the page from refreshing
       event.preventDefault();
 
@@ -292,24 +293,56 @@
       // Simple pattern to check email format
       const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-      // Validate required fields
+      // Frontend validation for required fields
       if (name === "" || email === "" || message === "") {
         formMessage.textContent = "Please fill in all required fields.";
         formMessage.className = "form-message error";
         return;
       }
 
-      // Validate email format
+      // Frontend validation for email format
       if (!emailPattern.test(email)) {
         formMessage.textContent = "Please enter a valid email address.";
         formMessage.className = "form-message error";
         return;
       }
 
-      // Show success message and clear the form
-      formMessage.textContent = "Demo form submitted successfully!";
-      formMessage.className = "form-message success";
-      contactForm.reset();
+      // Disable the button while sending the request
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+
+      try {
+        // Send the form data to POST /api/contact
+        const response = await fetch("/api/contact", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ name, email, message })
+        });
+
+        const data = await response.json();
+
+        // Show an error if the server rejected the request
+        if (!response.ok || !data.success) {
+          formMessage.textContent = data.error || "Failed to submit message. Please try again.";
+          formMessage.className = "form-message error";
+          return;
+        }
+
+        // Show success message and clear the form after a successful save
+        formMessage.textContent = "Message submitted successfully!";
+        formMessage.className = "form-message success";
+        contactForm.reset();
+      } catch (error) {
+        // Show an error if the server cannot be reached
+        formMessage.textContent = "Unable to connect to the server. Please make sure the backend is running.";
+        formMessage.className = "form-message error";
+      } finally {
+        // Re-enable the submit button
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit";
+      }
     });
   </script>
 

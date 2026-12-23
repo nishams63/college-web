@@ -1,0 +1,13 @@
+{
+  "name": "college-website",
+  "version": "1.0.0",
+  "description": "Simple college website mini-project with Express.js and SQLite backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "sqlite3": "^5.1.7"
+  }
+}
