@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page fit properly on mobile screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Our College</title>
+
+  <!-- Internal CSS for styling the About page -->
+  <style>
+    /* Basic reset and page layout */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      color: #222222;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navigation bar styles (matches homepage layout) */
+    .navbar {
+      background-color: #003366;
+      color: #ffffff;
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 5px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Hover effect for navigation links */
+    .nav-links a:hover {
+      background-color: #00509e;
+    }
+
+    /* Highlighted style for the active About link */
+    .nav-links a.active {
+      background-color: #ffffff;
+      color: #003366;
+      font-weight: bold;
+    }
+
+    /* Main content area */
+    .container {
+      flex: 1;
+      max-width: 900px;
+      width: 100%;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    /* Page heading banner */
+    .page-header {
+      background-color: #003366;
+      color: #ffffff;
+      text-align: center;
+      padding: 28px 20px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+    }
+
+    .page-header h1 {
+      font-size: 2rem;
+      margin-bottom: 6px;
+    }
+
+    /* White card style for each content section */
+    .card {
+      background-color: #ffffff;
+      padding: 24px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border-left: 5px solid #003366;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .card h2 {
+      color: #003366;
+      margin-bottom: 10px;
+      font-size: 1.4rem;
+    }
+
+    /* Facilities list styles */
+    .facilities-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .facilities-list li {
+      background-color: #eef3f8;
+      color: #003366;
+      font-weight: bold;
+      padding: 12px 14px;
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    /* Footer styles */
+    footer {
+      background-color: #003366;
+      color: #ffffff;
+      text-align: center;
+      padding: 16px 20px;
+      font-size: 0.9rem;
+    }
+
+    /* Mobile-friendly adjustments */
+    @media (max-width: 600px) {
+      .navbar {
+        flex-direction: column;
+        text-align: center;
+        padding: 16px;
+      }
+
+      .nav-links {
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .page-header h1 {
+        font-size: 1.6rem;
+      }
+
+      .card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar Section -->
+  <header>
+    <nav class="navbar">
+      <!-- College Website Name -->
+      <a href="index.html" class="logo">Our College</a>
+
+      <!-- Navigation Links -->
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active" aria-current="page">About</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content Section -->
+  <main class="container">
+
+    <!-- Page Title Banner -->
+    <div class="page-header">
+      <h1>About Our College</h1>
+      <p>Learn more about who we are, our journey, and what we offer.</p>
+    </div>
+
+    <!-- Section 1: About Our College -->
+    <section class="card">
+      <h2>About Our College</h2>
+      <p>
+        Our College is a welcoming learning institution dedicated to academic
+        excellence, practical knowledge, and overall student development. We
+        strive to prepare students with the skills and confidence needed to
+        succeed in higher education and future careers.
+      </p>
+    </section>
+
+    <!-- Section 2: College History -->
+    <section class="card">
+      <h2>College History</h2>
+      <p>
+        Established in 2005 with a small group of passionate educators and
+        students, our college has steadily grown into a respected institution.
+        Over the years, we have expanded our programs, modern classrooms, and
+        campus facilities to serve a diverse community of learners.
+      </p>
+    </section>
+
+    <!-- Section 3: Our Vision -->
+    <section class="card">
+      <h2>Our Vision</h2>
+      <p>
+        To be a leading center of quality education that inspires innovation,
+        lifelong learning, and responsible citizenship.
+      </p>
+    </section>
+
+    <!-- Section 4: Our Mission -->
+    <section class="card">
+      <h2>Our Mission</h2>
+      <p>
+        To provide affordable, value-based education through experienced
+        faculty, hands-on training, modern facilities, and strong industry
+        guidance that empowers every student to achieve their goals.
+      </p>
+    </section>
+
+    <!-- Section 5: Our Facilities -->
+    <section class="card">
+      <h2>Our Facilities</h2>
+      <p>Our campus provides essential facilities to support learning and growth:</p>
+      <ul class="facilities-list">
+        <li>Computer Laboratory</li>
+        <li>Library</li>
+        <li>Sports Ground</li>
+        <li>Smart Classrooms</li>
+        <li>Placement Support</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- Footer Section -->
+  <footer>
+    <p>&copy; 2026 College Website</p>
+  </footer>
+
+</body>
+</html>
