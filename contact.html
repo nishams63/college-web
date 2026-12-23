@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page fit properly on mobile screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Our College</title>
+
+  <!-- Internal CSS for styling the Contact page -->
+  <style>
+    /* Basic reset and page layout */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      color: #222222;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navigation bar styles (matches homepage layout) */
+    .navbar {
+      background-color: #003366;
+      color: #ffffff;
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 5px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Hover effect for navigation links */
+    .nav-links a:hover {
+      background-color: #00509e;
+    }
+
+    /* Highlighted style for the active Contact link */
+    .nav-links a.active {
+      background-color: #ffffff;
+      color: #003366;
+      font-weight: bold;
+    }
+
+    /* Main content area */
+    .container {
+      flex: 1;
+      max-width: 600px;
+      width: 100%;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    /* Page heading banner */
+    .page-header {
+      background-color: #003366;
+      color: #ffffff;
+      text-align: center;
+      padding: 28px 20px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+    }
+
+    .page-header h1 {
+      font-size: 2rem;
+      margin-bottom: 6px;
+    }
+
+    /* Contact form card */
+    .form-card {
+      background-color: #ffffff;
+      padding: 28px;
+      border-radius: 8px;
+      border-top: 5px solid #003366;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      color: #003366;
+      margin-bottom: 6px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      font-family: Arial, sans-serif;
+      font-size: 1rem;
+      border: 1px solid #cccccc;
+      border-radius: 5px;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #003366;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    /* Submit button styles */
+    .btn {
+      width: 100%;
+      background-color: #003366;
+      color: #ffffff;
+      border: none;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      background-color: #00509e;
+    }
+
+    /* Feedback message shown after submitting */
+    .form-message {
+      margin-top: 16px;
+      padding: 10px 12px;
+      border-radius: 5px;
+      font-size: 0.95rem;
+      text-align: center;
+      display: none;
+    }
+
+    .form-message.error {
+      display: block;
+      background-color: #fdecea;
+      color: #a12622;
+      border: 1px solid #f5c2c0;
+    }
+
+    .form-message.success {
+      display: block;
+      background-color: #e8f5e9;
+      color: #1b5e20;
+      border: 1px solid #b7dfba;
+    }
+
+    /* Footer styles */
+    footer {
+      background-color: #003366;
+      color: #ffffff;
+      text-align: center;
+      padding: 16px 20px;
+      font-size: 0.9rem;
+    }
+
+    /* Mobile-friendly adjustments */
+    @media (max-width: 600px) {
+      .navbar {
+        flex-direction: column;
+        text-align: center;
+        padding: 16px;
+      }
+
+      .nav-links {
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .page-header h1 {
+        font-size: 1.6rem;
+      }
+
+      .form-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar Section -->
+  <header>
+    <nav class="navbar">
+      <!-- College Website Name -->
+      <a href="index.html" class="logo">Our College</a>
+
+      <!-- Navigation Links -->
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content Section -->
+  <main class="container">
+
+    <!-- Page Heading Banner -->
+    <div class="page-header">
+      <h1>Contact Us</h1>
+      <p>Feel free to contact our college.</p>
+    </div>
+
+    <!-- Demo Contact Form Section -->
+    <section class="form-card">
+      <form id="contactForm" novalidate>
+        <!-- Name Field -->
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Enter your name" required>
+        </div>
+
+        <!-- Email Field -->
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" required>
+        </div>
+
+        <!-- Message Field -->
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Write your message here" required></textarea>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn">Submit</button>
+
+        <!-- Status Message Area -->
+        <p id="formMessage" class="form-message" role="status"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Footer Section -->
+  <footer>
+    <p>&copy; 2026 College Website</p>
+  </footer>
+
+  <!-- Basic JavaScript for demo form validation -->
+  <script>
+    // Get the form and feedback message element
+    const contactForm = document.getElementById("contactForm");
+    const formMessage = document.getElementById("formMessage");
+
+    // Listen for form submission
+    contactForm.addEventListener("submit", function (event) {
+      // Prevent the page from refreshing
+      event.preventDefault();
+
+      // Get trimmed input values
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      // Simple pattern to check email format
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      // Validate required fields
+      if (name === "" || email === "" || message === "") {
+        formMessage.textContent = "Please fill in all required fields.";
+        formMessage.className = "form-message error";
+        return;
+      }
+
+      // Validate email format
+      if (!emailPattern.test(email)) {
+        formMessage.textContent = "Please enter a valid email address.";
+        formMessage.className = "form-message error";
+        return;
+      }
+
+      // Show success message and clear the form
+      formMessage.textContent = "Demo form submitted successfully!";
+      formMessage.className = "form-message success";
+      contactForm.reset();
+    });
+  </script>
+
+</body>
+</html>
